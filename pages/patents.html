@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patents | WCAI Lab - Wireless Communication & AI Laboratory</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .patent-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        .stat-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        .patent-tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .patent-tab {
+            padding: 1rem 2rem;
+            background: transparent;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .patent-tab:hover {
+            color: var(--primary-color);
+        }
+        .patent-tab.active {
+            color: var(--primary-color);
+        }
+        .patent-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary-color);
+        }
+        .patent-tab-content {
+            display: none;
+        }
+        .patent-tab-content.active {
+            display: block;
+        }
+        .patent-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow-sm);
+            border-left: 4px solid var(--primary-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .patent-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        .patent-card.registered {
+            border-left-color: var(--success-color);
+        }
+        .patent-card.pending {
+            border-left-color: #f59e0b;
+        }
+        .patent-card.international {
+            border-left-color: #8b5cf6;
+        }
+        .patent-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 0.75rem;
+            line-height: 1.5;
+        }
+        .patent-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        .patent-meta span {
+            display: flex;
+            align-items: center;
+        }
+        .patent-meta i {
+            color: var(--primary-color);
+            margin-right: 0.4rem;
+            width: 14px;
+        }
+        .patent-badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+        .patent-badge.registered {
+            background: #dcfce7;
+            color: #166534;
+        }
+        .patent-badge.pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        .patent-badge.us {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+        .patent-badge.pct {
+            background: #f3e8ff;
+            color: #6b21a8;
+        }
+        .patent-year {
+            margin-bottom: 2rem;
+        }
+        .patent-year h2 {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .inventors {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">
+                <img src="../images/hoseo-logo.png" alt="Hoseo University" class="logo-img">
+                <span class="logo-text">WCAI Lab</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link">Home</a></li>
+                <li><a href="members.html" class="nav-link">Members</a></li>
+                <li><a href="publications.html" class="nav-link">Publications</a></li>
+                <li><a href="patents.html" class="nav-link active">Patents</a></li>
+                <li><a href="research.html" class="nav-link">Research</a></li>
+                <li><a href="projects.html" class="nav-link">Projects</a></li>
+                <li><a href="news.html" class="nav-link">News</a></li>
+            </ul>
+            <a href="contact.html" class="nav-cta">Contact Us</a>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Patents</h1>
+            <p>WCAI 연구실의 지식재산권</p>
+        </div>
+    </section>
+
+    <!-- Statistics -->
+    <section style="padding: 2rem 0; background: var(--bg-light);">
+        <div class="container">
+            <div class="patent-stats">
+                <div class="stat-card">
+                    <div class="stat-number">31</div>
+                    <div class="stat-label">총 특허</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">16</div>
+                    <div class="stat-label">등록 특허</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">2</div>
+                    <div class="stat-label">해외 특허 (US)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1</div>
+                    <div class="stat-label">PCT 출원</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Patents Section -->
+    <section class="research-section">
+        <div class="container">
+            <!-- Tabs -->
+            <div class="patent-tabs">
+                <button class="patent-tab active" onclick="showPatentTab('registered')">
+                    <i class="fas fa-certificate"></i> 등록 특허
+                </button>
+                <button class="patent-tab" onclick="showPatentTab('pending')">
+                    <i class="fas fa-hourglass-half"></i> 출원 중
+                </button>
+                <button class="patent-tab" onclick="showPatentTab('international')">
+                    <i class="fas fa-globe"></i> 해외 특허
+                </button>
+            </div>
+
+            <!-- 등록 특허 Tab -->
+            <div id="registered" class="patent-tab-content active">
+
+                <!-- 2025 -->
+                <div class="patent-year">
+                    <h2>2025</h2>
+
+                    <div class="patent-card registered">
+                        <div class="patent-title">
+                            해상 영상 기반의 해무 강도 측정 시스템 및 방법
+                            <span class="patent-badge registered">등록</span>
+                        </div>
+                        <div class="patent-meta">
+                            <span><i class="fas fa-id-card"></i> 10-2880626</span>
+                            <span><i class="fas fa-calendar"></i> 2025.10.30</span>
+                            <span><i class="fas fa-tag"></i> 전기/전자</span>
+                        </div>
+                        <div class="inventors"><i class="fas fa-user"></i> 발명자: 임태호</div>
+                    </div>
+
+                    <div class="patent-card registered">
+                        <div class="patent-title">
+                            인공신경망 기반의 불법 어업을 감시하기 위한 장치 및 이를 위한 방법
+                            <span class="patent-badge registered">등록</span>
+                        </div>
+                        <div class="patent-meta">
+                            <span><i class="fas fa-id-card"></i> 10-2861690</span>
+                            <span><i class="fas fa-calendar"></i> 2025.09.15</span>
+                            <span><i class="fas fa-tag"></i> 기계</span>
+                        </div>
+                        <div class="inventors"><i class="fas fa-user"></i> 발명자: 임태호</div>
+                    </div>
+
+                    <div class="patent-card registered">
+                        <div class="patent-title">
+                            어류 정보 인식 서비스 제공 시스템
+                            <span class="patent-badge registered">등록</span>
+                        </div>
+                        <div class="patent-meta">
+                            <span><i class="fas fa-id-card"></i> 10-2832122</span>
+                            <span><i class="fas fa-calendar"></i> 2025.07.04</span>
+                            <span><i class="fas fa-tag"></i> 정보/통신</span>
+                        </div>
+                        <div class="inventors"><i class="fas fa-user"></i> 발명자: 임태호, 강승범</div>
+                    </div>
+
+                    <div class="patent-card registered">
+                        <div class="patent-title">
+                            양식장의 전동 펌프 상태 이상 감지 방법
+                            <span class="patent-badge registered">등록</span>
+                        </div>
+                        <div class="patent-meta">
+                            <span><i class="fas fa-id-card"></i> 10-2791627</span>
+                            <span><i class="fas fa-calendar"></i> 2025.04.01</span>
+                            <span><i class="fas fa-tag"></i> 정보/통신</span>
+                        </div>
+                        <div class="inventors"><i class="fas fa-user"></i> 발명자: 임태호</div>
+                    </div>
+
+                    <div class="patent-card registered">
+                        <div class="patent-title">
+                            라이다 센서를 이용한 어획량 측정 장치 및 방법
+                            <span class="patent-badge registered">등록</span>
+                        </div>
+                        <div class="patent-meta">
+                            <span><i class="fas fa-id-card"></i> 10-2753921</span>
+                            <span><i class="fas fa-calendar"></i> 2025.01.08</span>
+                            <span><i class="fas fa-tag"></i> 전기/전자</span>
+                        </div>
+                        <div class="inventors"><i class="fas fa-user"></i> 발명자: 임태호</div>
+                    </div>
+                </div>
+
+                <!-- 2024 -->
+                <div class="patent-year">
+                    <h2>2024</h2>
+
+                    <div class="patent-card registered">
+                        <div class="patent-title">
+                            영상 기반 근접 선박 검출을 통한 선박 출동 예방 장치, 시스템 및 방법
+                            <span class="patent-badge registered">등록</span>
+                        </div>
+                        <div class="patent-meta">
+                            <span><i class="fas fa-id-card"></i> 10-2694332</span>
+                            <span><i class="fas fa-calendar"></i> 2024.08.07</span>
+                            <span><i class="fas fa-tag"></i> 정보통신</span>
+                        </div>
+                        <div class="inventors"><i class="fas fa-user"></i> 발명자: 임태호, 권기원, 조성윤, 성주형, 이효찬, 임승옥, 김양섭</div>
+                    </div>
+
+                    <div class="patent-card registered">
+                        <div class="patent-title">
+                            인공신경망 기반의 갯벌어장의 낙지 자원량을 산정하기 위한 장치 및 이를 위한 방법
+                            <span class="patent-badge registered">등록</span>
+                        </div>
+                        <div class="patent-meta">
+                            <span><i class="fas fa-id-card"></i> 10-2693513</span>
+                            <span><i class="fas fa-calendar"></i> 2024.08.05</span>
+                            <span><i class="fas fa-tag"></i> 기계</span>
+                        </div>
+                        <div class="inventors"><i class="fas fa-user"></i> 발명자: 임태호</div>
+                    </div>
+                </div>
+
+                <!-- 2022 -->
+                <div class="patent-year">
+                    <h2>2022</h2>
+
+                    <div class="patent-card registered">
+                        <div class="patent-title">
+                            영유아 상태 알림 장치 및 방법
+                            <span class="patent-badge registered">등록</span>
+                        </div>
+                        <div class="patent-meta">
+                            <span><i class="fas fa-id-card"></i> 10-2367399</span>
+                            <span><i class="fas fa-calendar"></i> 2022.02.21</span>
+                            <span><i class="fas fa-tag"></i> 전기전자</span>
+                        </div>
+                        <div class="inventors"><i class="fas fa-user"></i> 발명자: 임태호, 김태형, 전호석</div>
+                    </div>
+                </div>
+
+                <!-- 2021 -->
+                <div class="patent-year">
+                    <h2>2021</h2>
+
+                    <div class="patent-card registered">
+                        <div class="patent-title">
+                            어획량 측정 장치 및 방법
+                            <span class="patent-badge registered">등록</span>
+                        </div>
+                        <div class="patent-meta">
+                            <span><i class="fas fa-id-card"></i> 10-2344894</span>
+                            <span><i class="fas fa-calendar"></i> 2021.12.24</span>
+                            <span><i class="fas fa-tag"></i> 전기전자</span>
+                        </div>
+                        <div class="inventors"><i class="fas fa-user"></i> 발명자: 임태호, 신동훈, 고학림</div>
+                    </div>
+
+                    <div class="patent-card registered">
+                        <div class="patent-title">
+                            스마트 해상부이를 이용한 해양을 모니터링하기 위한 장치 및 이를 위한 방법 (해무)
+                            <span class="patent-badge registered">등록</span>
+                        </div>
+                        <div class="patent-meta">
+                            <span><i class="fas fa-id-card"></i> 10-2315080</span>
+                            <span><i class="fas fa-calendar"></i> 2021.10.14</span>
+                            <span><i class="fas fa-tag"></i> 전기전자</span>
+                        </div>
+                        <div class="inventors"><i class="fas fa-user"></i> 발명자: 임태호, 전호석, 고학림</div>
+                    </div>
+
+                    <div class="patent-card registered">
+                        <div class="patent-title">
+                            스마트 해상부이를 이용한 해양을 모니터링하기 위한 장치 및 이를 위한 방법 (선박)
+                            <span class="patent-badge registered">등록</span>
+                        </div>
+                        <div class="patent-meta">
+                            <span><i class="fas fa-id-card"></i> 10-2311089</span>
+                            <span><i class="fas fa-calendar"></i> 2021.10.01</span>
+                            <span><i class="fas fa-tag"></i> 전기전자</span>
+                        </div>
+                        <div class="inventors"><i class="fas fa-user"></i> 발명자: 임태호, 전호석, 고학림</div>
+                    </div>
+
+                    <div class="patent-card registered">
+                        <div class="patent-title">
+                            응급 AP 스마트 부이
+                            <span class="patent-badge registered">등록</span>
+                        </div>
+                        <div class="patent-meta">
+                            <span><i class="fas fa-id-card"></i> 10-2311085</span>
+                            <span><i class="fas fa-calendar"></i> 2021.10.01</span>
+                            <span><i class="fas fa-tag"></i> 기계</span>
+                        </div>
+                        <div class="inventors"><i class="fas fa-user"></i> 발명자: 임태호, 정태건, 고학림</div>
+                    </div>
+                </div>
+
+                <!-- 2020 -->
+                <div class="patent-year">
+                    <h2>2020</h2>
+
+                    <div class="patent-card registered">
+                        <div class="patent-title">
+                            심층신경망을 기반으로 해상 객체 거리를 고려한 접근 선박을 인식하기 위한 장치, 이를 위한 방법 및 이 방법을 수행하는 프로그램이 기록된 컴퓨터 판독 가능한 기록매체
+                            <span class="patent-badge registered">등록</span>
+                        </div>
+                        <div class="patent-meta">
+                            <span><i class="fas fa-id-card"></i> 10-2199627</span>
+                            <span><i class="fas fa-calendar"></i> 2020.12.31</span>
+                            <span><i class="fas fa-tag"></i> 전기/전자</span>
+                        </div>
+                        <div class="inventors"><i class="fas fa-user"></i> 발명자: 임태호, 송현학, 이효찬</div>
+                    </div>
+
+                    <div class="patent-card registered">
+                        <div class="patent-title">
+                            인공신경망을 학습시키기 위한 레이블을 포함하는 학습 데이터를 생성하기 위한 장치, 이를 위한 방법 및 이 방법을 수행하는 프로그램이 기록된 컴퓨터 판독 가능한 기록매체
+                            <span class="patent-badge registered">등록</span>
+                        </div>
+                        <div class="patent-meta">
+                            <span><i class="fas fa-id-card"></i> 10-2175531</span>
+                            <span><i class="fas fa-calendar"></i> 2020.11.02</span>
+                            <span><i class="fas fa-tag"></i> 전기/전자</span>
+                        </div>
+                        <div class="inventors"><i class="fas fa-user"></i> 발명자: 임태호, 전호석, 이효찬</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 출원 중 Tab -->
+            <div id="pending" class="patent-tab-content">
+
+                <!-- 2025 -->
+                <div class="patent-year">
+                    <h2>2025</h2>
+
+                    <div class="patent-card pending">
+                        <div class="patent-title">
+                            다형체 형성 비율 예측 장치 및 방법
+                            <span class="patent-badge pending">출원</span>
+                        </div>
+                        <div class="patent-meta">
+                            <span><i class="fas fa-id-card"></i> 10-2025-0090929</span>
+                            <span><i class="fas fa-calendar"></i> 2025.07.07</span>
+                            <span><i class="fas fa-tag"></i> 화공</span>
+                        </div>
+                        <div class="inventors"><i class="fas fa-user"></i> 발명자: 임태호, 김동재, 김진</div>
+                    </div>
+
+                    <div class="patent-card pending">
+                        <div class="patent-title">
+                            인공지능 기반 영상 분석을 이용하여 어류의 길이와 무게를 추정하는 분석 장치 및 방법
+                            <span class="patent-badge pending">출원</span>
+                        </div>
+                        <div class="patent-meta">
+                            <span><i class="fas fa-id-card"></i> 10-2025-0064708</span>
+                            <span><i class="fas fa-calendar"></i> 2025.05.19</span>
+                            <span><i class="fas fa-tag"></i> 정보/통신</span>
+                        </div>
+                        <div class="inventors"><i class="fas fa-user"></i> 발명자: 임태호</div>
+                    </div>
+                </div>
+
+                <!-- 2024 -->
+                <div class="patent-year">
+                    <h2>2024</h2>
+
+                    <div class="patent-card pending">
+                        <div class="patent-title">
+                            해저 네트워크 기반의 쓰나미 조기 경보 시스템 및 방법
+                            <span class="patent-badge pending">출원</span>
+                        </div>
+                        <div class="patent-meta">
+                            <span><i class="fas fa-id-card"></i> 10-2024-0200843</span>
+                            <span><i class="fas fa-calendar"></i> 2024.12.30</span>
+                            <span><i class="fas fa-tag"></i> 정보/통신</span>
+                        </div>
+                        <div class="inventors"><i class="fas fa-user"></i> 발명자: 임태호, 박성현, 고학림</div>
+                    </div>
+
+                    <div class="patent-card pending">
+                        <div class="patent-title">
+                            인공지능을 이용한 어종 분석 시스템 및 방법
+                            <span class="patent-badge pending">출원</span>
+                        </div>
+                        <div class="patent-meta">
+                            <span><i class="fas fa-id-card"></i> 10-2024-0173285</span>
+                            <span><i class="fas fa-calendar"></i> 2024.11.28</span>
+                            <span><i class="fas fa-tag"></i> 정보/통신</span>
+                        </div>
+                        <div class="inventors"><i class="fas fa-user"></i> 발명자: 임태호</div>
+                    </div>
+
+                    <div class="patent-card pending">
+                        <div class="patent-title">
+                            채낚기 어업 환경에서의 어류 관리 시스템 및 방법
+                            <span class="patent-badge pending">출원</span>
+                        </div>
+                        <div class="patent-meta">
+                            <span><i class="fas fa-id-card"></i> 10-2024-0173076</span>
+                            <span><i class="fas fa-calendar"></i> 2024.11.28</span>
+                            <span><i class="fas fa-tag"></i> 생활</span>
+                        </div>
+                        <div class="inventors"><i class="fas fa-user"></i> 발명자: 임태호</div>
+                    </div>
+                </div>
+
+                <!-- 2023 -->
+                <div class="patent-year">
+                    <h2>2023</h2>
+
+                    <div class="patent-card pending">
+                        <div class="patent-title">
+                            영상 딥러닝 분석을 통한 어종 인식 및 카운팅 서비스 제공 시스템
+                            <span class="patent-badge pending">출원</span>
+                        </div>
+                        <div class="patent-meta">
+                            <span><i class="fas fa-id-card"></i> 10-2023-0133497</span>
+                            <span><i class="fas fa-calendar"></i> 2023.10.06</span>
+                            <span><i class="fas fa-tag"></i> 전기/전자</span>
+                        </div>
+                        <div class="inventors"><i class="fas fa-user"></i> 발명자: 임태호, 김승규</div>
+                    </div>
+
+                    <div class="patent-card pending">
+                        <div class="patent-title">
+                            CCTV 영상을 이용한 실시간 해무 강도 측정 및 예측 시스템
+                            <span class="patent-badge pending">출원</span>
+                        </div>
+                        <div class="patent-meta">
+                            <span><i class="fas fa-id-card"></i> 10-2023-0133499</span>
+                            <span><i class="fas fa-calendar"></i> 2023.10.06</span>
+                            <span><i class="fas fa-tag"></i> 정보통신</span>
+                        </div>
+                        <div class="inventors"><i class="fas fa-user"></i> 발명자: 임태호, 황신혁</div>
+                    </div>
+                </div>
+
+                <!-- 2022 -->
+                <div class="patent-year">
+                    <h2>2022</h2>
+
+                    <div class="patent-card pending">
+                        <div class="patent-title">
+                            딥러닝을 이용한 채낚기 어업 어획량 모니터링 장치 및 방법
+                            <span class="patent-badge pending">출원</span>
+                        </div>
+                        <div class="patent-meta">
+                            <span><i class="fas fa-id-card"></i> 10-2022-0126080</span>
+                            <span><i class="fas fa-calendar"></i> 2022.10.04</span>
+                            <span><i class="fas fa-tag"></i> 전기/전자</span>
+                        </div>
+                        <div class="inventors"><i class="fas fa-user"></i> 발명자: 임태호</div>
+                    </div>
+
+                    <div class="patent-card pending">
+                        <div class="patent-title">
+                            영상 기반 해상 객체 인식 및 거리 추정 방법
+                            <span class="patent-badge pending">출원</span>
+                        </div>
+                        <div class="patent-meta">
+                            <span><i class="fas fa-id-card"></i> 10-2022-0118485</span>
+                            <span><i class="fas fa-calendar"></i> 2022.09.20</span>
+                            <span><i class="fas fa-tag"></i> 전기/전자</span>
+                        </div>
+                        <div class="inventors"><i class="fas fa-user"></i> 발명자: 임태호</div>
+                    </div>
+
+                    <div class="patent-card pending">
+                        <div class="patent-title">
+                            어류 정보 제공 시스템 및 어류 정보 제공 방법
+                            <span class="patent-badge pending">출원</span>
+                        </div>
+                        <div class="patent-meta">
+                            <span><i class="fas fa-id-card"></i> 10-2022-0111963</span>
+                            <span><i class="fas fa-calendar"></i> 2022.09.05</span>
+                            <span><i class="fas fa-tag"></i> 정보/통신</span>
+                        </div>
+                        <div class="inventors"><i class="fas fa-user"></i> 발명자: 임태호</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 해외 특허 Tab -->
+            <div id="international" class="patent-tab-content">
+
+                <!-- US Patents -->
+                <div class="patent-year">
+                    <h2>미국 특허 (US)</h2>
+
+                    <div class="patent-card international">
+                        <div class="patent-title">
+                            심층신경망을 이용한 선박 주변 객체 인식 방법 및 시스템
+                            <br><small style="color: var(--text-secondary);">Method and System for Recognizing Objects Around Ships Using Deep Neural Networks</small>
+                            <span class="patent-badge us">US Patent</span>
+                        </div>
+                        <div class="patent-meta">
+                            <span><i class="fas fa-id-card"></i> US11521497</span>
+                            <span><i class="fas fa-calendar"></i> 2022.12.06 등록</span>
+                            <span><i class="fas fa-tag"></i> 전기/전자</span>
+                        </div>
+                        <div class="inventors"><i class="fas fa-user"></i> 발명자: 임태호, 이효찬</div>
+                    </div>
+
+                    <div class="patent-card international">
+                        <div class="patent-title">
+                            음성 및 안면 데이터를 이용한 인증 제공 방법 및 장치
+                            <br><small style="color: var(--text-secondary);">Method and Apparatus for Providing Authentication Using Voice and Facial Data</small>
+                            <span class="patent-badge us">US Patent</span>
+                        </div>
+                        <div class="patent-meta">
+                            <span><i class="fas fa-id-card"></i> US10867022</span>
+                            <span><i class="fas fa-calendar"></i> 2020.12.15 등록</span>
+                            <span><i class="fas fa-tag"></i> 기계</span>
+                        </div>
+                        <div class="inventors"><i class="fas fa-user"></i> 발명자: 임태호, 이효찬, 송현학</div>
+                    </div>
+                </div>
+
+                <!-- PCT -->
+                <div class="patent-year">
+                    <h2>PCT 국제출원</h2>
+
+                    <div class="patent-card international">
+                        <div class="patent-title">
+                            인공지능 기술을 활용한 갯벌어장 낙지 자원량 산정 방법 및 장치
+                            <br><small style="color: var(--text-secondary);">Method and Device for Calculating Octopus Resources in Tidal Flat Fishing Ground Using AI Technology</small>
+                            <span class="patent-badge pct">PCT</span>
+                        </div>
+                        <div class="patent-meta">
+                            <span><i class="fas fa-id-card"></i> PCT/KR2022/021238</span>
+                            <span><i class="fas fa-calendar"></i> 2022.12.23 출원</span>
+                            <span><i class="fas fa-tag"></i> 전기/전자</span>
+                        </div>
+                        <div class="inventors"><i class="fas fa-user"></i> 발명자: 임태호</div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <div class="footer-logo">
+                        <img src="../images/hoseo-logo.png" alt="Hoseo University" class="logo-img">
+                        <span>WCAI Lab</span>
+                    </div>
+                    <p>Wireless Communication & AI Laboratory</p>
+                    <p>호서대학교 무선통신 및 인공지능 연구실</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="members.html">Members</a></li>
+                        <li><a href="publications.html">Publications</a></li>
+                        <li><a href="patents.html">Patents</a></li>
+                        <li><a href="research.html">Research</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="news.html">News</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <p><strong>Address:</strong><br>
+                    호서대학교 정보통신공학부<br>
+                    충청남도 아산시 배방읍 호서로 79번길 20</p>
+                    <p><strong>Email:</strong> taehoim@hoseo.edu</p>
+                    <p><strong>Phone:</strong> 041-540-9642</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 WCAI Lab, Hoseo University. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function showPatentTab(tabId) {
+            document.querySelectorAll('.patent-tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.querySelectorAll('.patent-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

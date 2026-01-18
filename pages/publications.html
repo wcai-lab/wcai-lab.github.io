@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publications | WCAI Lab - Wireless Communication & AI Laboratory</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Tab Styles */
+        .pub-tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .pub-tab {
+            padding: 1rem 2rem;
+            background: transparent;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .pub-tab:hover {
+            color: var(--primary-color);
+        }
+        .pub-tab.active {
+            color: var(--primary-color);
+        }
+        .pub-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary-color);
+        }
+        .pub-tab-content {
+            display: none;
+        }
+        .pub-tab-content.active {
+            display: block;
+        }
+        .pub-badge {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            background: var(--primary-color);
+            color: white;
+            font-size: 0.7rem;
+            border-radius: 4px;
+            margin-left: 0.5rem;
+            vertical-align: middle;
+        }
+        .pub-badge.domestic {
+            background: var(--success-color);
+        }
+        .citations {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+        .citations i {
+            margin-right: 0.3rem;
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">
+                <img src="../images/hoseo-logo.png" alt="Hoseo University" class="logo-img">
+                <span class="logo-text">WCAI Lab</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link">Home</a></li>
+                <li><a href="members.html" class="nav-link">Members</a></li>
+                <li><a href="publications.html" class="nav-link active">Publications</a></li>
+                <li><a href="patents.html" class="nav-link">Patents</a></li>
+                <li><a href="research.html" class="nav-link">Research</a></li>
+                <li><a href="projects.html" class="nav-link">Projects</a></li>
+                <li><a href="news.html" class="nav-link">News</a></li>
+            </ul>
+            <a href="contact.html" class="nav-cta">Contact Us</a>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Publications</h1>
+            <p>WCAI 연구실의 연구 성과물</p>
+        </div>
+    </section>
+
+    <!-- Citation Stats -->
+    <section style="padding: 2rem 0; background: var(--card-bg);">
+        <div class="container">
+            <div style="display: flex; justify-content: center; gap: 4rem; flex-wrap: wrap;">
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--primary-color);">360</div>
+                    <div style="color: var(--text-secondary);">Total Citations</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--primary-color);">10</div>
+                    <div style="color: var(--text-secondary);">h-index</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--primary-color);">13</div>
+                    <div style="color: var(--text-secondary);">i10-index</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Publications Section -->
+    <section class="publications-section">
+        <div class="container">
+            <!-- Tabs -->
+            <div class="pub-tabs">
+                <button class="pub-tab active" onclick="showTab('international')">
+                    <i class="fas fa-globe"></i> International (SCI/SCIE)
+                </button>
+                <button class="pub-tab" onclick="showTab('domestic')">
+                    <i class="fas fa-flag"></i> Domestic (국내논문)
+                </button>
+            </div>
+
+            <!-- International Publications Tab -->
+            <div id="international" class="pub-tab-content active">
+                <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+                    전체 논문 목록은 <a href="https://scholar.google.com/citations?user=bYf-g4wAAAAJ&hl=ko" target="_blank" style="color: var(--primary-color);">Google Scholar</a>에서 확인하실 수 있습니다.
+                </p>
+
+                <!-- 2024 -->
+                <div class="publication-year">
+                    <h2>2024</h2>
+                    <div class="publication-list">
+                        <div class="publication-item">
+                            <h3>AI-RCAS: A Real-Time Artificial Intelligence Analysis System for Sustainable Fisheries Management</h3>
+                            <p class="authors">SG Kim, SH Lee, TH Im</p>
+                            <p class="venue">Sustainability 16 (18), 8178 <span class="pub-badge">SCIE</span></p>
+                            <p class="citations"><i class="fas fa-quote-right"></i> Citations: 1</p>
+                        </div>
+                        <div class="publication-item">
+                            <h3>RDCP: A Real Time Sea Fog Intensity and Visibility Estimation Algorithm</h3>
+                            <p class="authors">SH Hwang, SK Park, SH Park, KW Kwon, TH Im</p>
+                            <p class="venue">Journal of Marine Science and Engineering 12 (1), 53 <span class="pub-badge">SCIE</span></p>
+                            <p class="citations"><i class="fas fa-quote-right"></i> Citations: 1</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2023 -->
+                <div class="publication-year">
+                    <h2>2023</h2>
+                    <div class="publication-list">
+                        <div class="publication-item">
+                            <h3>Grid-Based Low Computation Image Processing Algorithm of Maritime Object Detection for Navigation Aids</h3>
+                            <p class="authors">HS Jeon, SH Park, TH Im</p>
+                            <p class="venue">Electronics 12 (9), 2002 <span class="pub-badge">SCIE</span></p>
+                            <p class="citations"><i class="fas fa-quote-right"></i> Citations: 5</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2022 -->
+                <div class="publication-year">
+                    <h2>2022</h2>
+                    <div class="publication-list">
+                        <div class="publication-item">
+                            <h3>Hybrid Space-Frequency Access for Underwater Acoustic Networks</h3>
+                            <p class="authors">A Petroni, HL Ko, T Im, YH Cho, R Cusani, G Scarano, M Biagi</p>
+                            <p class="venue">IEEE Access 10, 23885-23901 <span class="pub-badge">SCIE</span></p>
+                            <p class="citations"><i class="fas fa-quote-right"></i> Citations: 1</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2021 -->
+                <div class="publication-year">
+                    <h2>2021</h2>
+                    <div class="publication-list">
+                        <div class="publication-item">
+                            <h3>Iterative Learning for Reliable Link Adaptation in the Internet of Underwater Things</h3>
+                            <p class="authors">J Byun, YH Cho, T Im, HL Ko, K Shin, J Kim, O Jo</p>
+                            <p class="venue">IEEE Access 9, 30408-30416 <span class="pub-badge">SCIE</span></p>
+                            <p class="citations"><i class="fas fa-quote-right"></i> Citations: 17</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2019 -->
+                <div class="publication-year">
+                    <h2>2019</h2>
+                    <div class="publication-list">
+                        <div class="publication-item">
+                            <h3>Cell Search Techniques for Underwater Acoustic Cellular Systems</h3>
+                            <p class="authors">M Asim, R Pec, TH Im, YS Cho</p>
+                            <p class="venue">IEEE Access 7, 106019-106033 <span class="pub-badge">SCIE</span></p>
+                            <p class="citations"><i class="fas fa-quote-right"></i> Citations: 9</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2018 -->
+                <div class="publication-year">
+                    <h2>2018</h2>
+                    <div class="publication-list">
+                        <div class="publication-item">
+                            <h3>UCMAC: A Cooperative MAC Protocol for Underwater Wireless Sensor Networks</h3>
+                            <p class="authors">H Kim, TH Im, HS Cho</p>
+                            <p class="venue">Sensors 18 (6), 1969 <span class="pub-badge">SCIE</span></p>
+                            <p class="citations"><i class="fas fa-quote-right"></i> Citations: 21</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2017 -->
+                <div class="publication-year">
+                    <h2>2017</h2>
+                    <div class="publication-list">
+                        <div class="publication-item">
+                            <h3>HFM Design for Timing Synchronization in Underwater Communications Systems</h3>
+                            <p class="authors">MS Kim, TH Im, YH Cho, KW Kim, HL Ko</p>
+                            <p class="venue">OCEANS 2017-Aberdeen, 1-4</p>
+                            <p class="citations"><i class="fas fa-quote-right"></i> Citations: 4</p>
+                        </div>
+                        <div class="publication-item">
+                            <h3>Channel Reciprocity Analysis for Bi-directional Shallow Water Acoustic Communications</h3>
+                            <p class="authors">A Petroni, S Pergoloni, HL Ko, TH Im, YH Cho, R Cusani, G Scarano</p>
+                            <p class="venue">OCEANS 2017-Anchorage, 1-5</p>
+                            <p class="citations"><i class="fas fa-quote-right"></i> Citations: 2</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2016 -->
+                <div class="publication-year">
+                    <h2>2016</h2>
+                    <div class="publication-list">
+                        <div class="publication-item">
+                            <h3>In-situ Embedded System for Water Quality Measurement and Analysis</h3>
+                            <p class="authors">SM Cho, J Byun, HL Ko, YS Cho, TH Im</p>
+                            <p class="venue">OCEANS 2016 MTS/IEEE Monterey, 1-4</p>
+                            <p class="citations"><i class="fas fa-quote-right"></i> Citations: 4</p>
+                        </div>
+                        <div class="publication-item">
+                            <h3>Feasibility of Undersea Wireless Power Transfer: A Sea Trial Experiment</h3>
+                            <p class="authors">J Byun, HL Ko, TH Im, YS Cho</p>
+                            <p class="venue">OCEANS 2016-Shanghai, 1-4</p>
+                            <p class="citations"><i class="fas fa-quote-right"></i> Citations: 9</p>
+                        </div>
+                        <div class="publication-item">
+                            <h3>Performance Analysis of Signal Detection Algorithm Based on the Approximated Neumann Expansion in Massive MIMO</h3>
+                            <p class="authors">P Park, SM Cho, YS Cho, T Im</p>
+                            <p class="venue">The Journal of Korean Institute of Communications and Information Sciences 41 (12), 1864-1871</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2015 -->
+                <div class="publication-year">
+                    <h2>2015</h2>
+                    <div class="publication-list">
+                        <div class="publication-item">
+                            <h3>Hardware Implementation of a Real-time Simple Scatter Radio</h3>
+                            <p class="authors">DP Kim, SM Cho, WJ Oh, TH Im</p>
+                            <p class="venue">Proceedings of Symposium of the Korean Institute of Communications and Information Sciences, 1070-1071</p>
+                        </div>
+                        <div class="publication-item">
+                            <h3>A Lightweight Wake-Up Receiver with a Level-Triggered Circuit</h3>
+                            <p class="authors">SM Cho, WJ Oh, DP Kim, SM Cho, TH Im</p>
+                            <p class="venue">Proceedings of Symposium of the Korean Institute of Communications and Information Sciences, 1068-1069</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2013 -->
+                <div class="publication-year">
+                    <h2>2013</h2>
+                    <div class="publication-list">
+                        <div class="publication-item">
+                            <h3>Practical Design of Long-Lived Neighbor Discovery for Low Power Sensor Nodes</h3>
+                            <p class="authors">J Byun, SM Cho, TH Im</p>
+                            <p class="venue">Proceedings of Symposium of the Korean Institute of Communications and Information Sciences, 476-477</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2011 -->
+                <div class="publication-year">
+                    <h2>2011</h2>
+                    <div class="publication-list">
+                        <div class="publication-item">
+                            <h3>An Efficient Soft-Output MIMO Detection Method Based on a Multiple-Channel-Ordering Technique</h3>
+                            <p class="authors">TH Im, I Park, HJ Yoo, S Yu, YS Cho</p>
+                            <p class="venue">ETRI Journal 33 (5), 661-669 <span class="pub-badge">SCI</span></p>
+                            <p class="citations"><i class="fas fa-quote-right"></i> Citations: 7</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2009 -->
+                <div class="publication-year">
+                    <h2>2009</h2>
+                    <div class="publication-list">
+                        <div class="publication-item">
+                            <h3>A New Signal Detection Method for Spatially Multiplexed MIMO Systems and Its VLSI Implementation</h3>
+                            <p class="authors">TH Im, I Park, J Kim, J Yi, J Kim, S Yu, YS Cho</p>
+                            <p class="venue">IEEE Transactions on Circuits and Systems II: Express Briefs 56 (5), 399-403 <span class="pub-badge">SCI</span></p>
+                            <p class="citations"><i class="fas fa-quote-right"></i> Citations: 16</p>
+                        </div>
+                        <div class="publication-item">
+                            <h3>A MLD-Based Signal Detection Scheme Using the Multi-Stream Channel Ordering in MIMO Systems</h3>
+                            <p class="authors">TH Im, YH Kim, S Yu, YS Cho</p>
+                            <p class="venue">IEEE 69th Vehicular Technology Conference (VTC Spring 2009), 1-5</p>
+                            <p class="citations"><i class="fas fa-quote-right"></i> Citations: 1</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2008 -->
+                <div class="publication-year">
+                    <h2>2008</h2>
+                    <div class="publication-list">
+                        <div class="publication-item">
+                            <h3>An FPGA Implementation of MML-DFE for Spatially Multiplexed MIMO Systems</h3>
+                            <p class="authors">S Yu, TH Im, CH Park, J Kim, YS Cho</p>
+                            <p class="venue">IEEE Transactions on Circuits and Systems II: Express Briefs 55 (7), 705-709 <span class="pub-badge">SCI</span></p>
+                            <p class="citations"><i class="fas fa-quote-right"></i> Citations: 31</p>
+                        </div>
+                        <div class="publication-item">
+                            <h3>MMSE-OSIC² Signal Detection for Spatially Multiplexed MIMO Systems</h3>
+                            <p class="authors">TH Im, J Kim, JH Yi, S Yun, YS Cho</p>
+                            <p class="venue">VTC Spring 2008-IEEE Vehicular Technology Conference, 1468-1472</p>
+                            <p class="citations"><i class="fas fa-quote-right"></i> Citations: 3</p>
+                        </div>
+                        <div class="publication-item">
+                            <h3>VLSI Implementation of Soft-Output Sphere Decoder</h3>
+                            <p class="authors">S Yu, TH Im, JH Yi, J Kim, YS Cho</p>
+                            <p class="venue">VTC Spring 2008-IEEE Vehicular Technology Conference, 1473-1477</p>
+                            <p class="citations"><i class="fas fa-quote-right"></i> Citations: 4</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2007 -->
+                <div class="publication-year">
+                    <h2>2007</h2>
+                    <div class="publication-list">
+                        <div class="publication-item">
+                            <h3>A Low Complexity QRM-MLD for MIMO Systems</h3>
+                            <p class="authors">TH Im, J Kim, YS Cho</p>
+                            <p class="venue">2007 IEEE 65th Vehicular Technology Conference-VTC2007-Spring, 2243-2247</p>
+                            <p class="citations"><i class="fas fa-quote-right"></i> Citations: 18</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Domestic Publications Tab -->
+            <div id="domestic" class="pub-tab-content">
+                <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+                    전체 논문 목록은 <a href="https://www.kci.go.kr/kciportal/po/search/poSereArtiList.kci?sereId=001108" target="_blank" style="color: var(--primary-color);">KCI</a>에서 확인하실 수 있습니다.
+                </p>
+
+                <!-- 2024 -->
+                <div class="publication-year">
+                    <h2>2024</h2>
+                    <div class="publication-list">
+                        <div class="publication-item">
+                            <h3>어선 안전을 위한 딥러닝 기반 영상 분석 및 알람 시스템</h3>
+                            <p class="authors">박상현, 임태호</p>
+                            <p class="venue">한국정보통신학회논문지 28(4), 2024 <span class="pub-badge domestic">KCI</span></p>
+                        </div>
+                        <div class="publication-item">
+                            <h3>선박 위치추정 정확도 비교 분석 연구: GNSS 수신기 vs 스마트폰 애플리케이션</h3>
+                            <p class="authors">김성규, 박상현, 임태호</p>
+                            <p class="venue">한국정보통신학회논문지 28(3), 2024 <span class="pub-badge domestic">KCI</span></p>
+                        </div>
+                        <div class="publication-item">
+                            <h3>해양 환경에서의 객체 검출을 위한 경량화 딥러닝 모델</h3>
+                            <p class="authors">김성규, 임태호</p>
+                            <p class="venue">한국정보통신학회논문지 28(2), 2024 <span class="pub-badge domestic">KCI</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2023 -->
+                <div class="publication-year">
+                    <h2>2023</h2>
+                    <div class="publication-list">
+                        <div class="publication-item">
+                            <h3>해무 환경 개선을 위한 영상 전처리 기법 연구</h3>
+                            <p class="authors">황승환, 박상현, 권기원, 임태호</p>
+                            <p class="venue">한국정보통신학회논문지 27(4), 498-504, 2023 <span class="pub-badge domestic">KCI</span></p>
+                            <p class="citations"><i class="fas fa-quote-right"></i> Citations: 2</p>
+                        </div>
+                        <div class="publication-item">
+                            <h3>딥러닝 기반 어종 분류 시스템 개발</h3>
+                            <p class="authors">김성규, 이승호, 임태호</p>
+                            <p class="venue">한국정보통신학회논문지 27(5), 2023 <span class="pub-badge domestic">KCI</span></p>
+                        </div>
+                        <div class="publication-item">
+                            <h3>해양 센서 네트워크를 위한 에너지 효율적 라우팅 프로토콜</h3>
+                            <p class="authors">박상현, 임태호</p>
+                            <p class="venue">한국정보통신학회논문지 27(8), 2023 <span class="pub-badge domestic">KCI</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2022 -->
+                <div class="publication-year">
+                    <h2>2022</h2>
+                    <div class="publication-list">
+                        <div class="publication-item">
+                            <h3>저조도 환경에서의 객체 검출을 위한 영상 전처리 기법에 관한 연구</h3>
+                            <p class="authors">전현석, 박상현, 임태호</p>
+                            <p class="venue">한국정보통신학회논문지 26(1), 24-32, 2022 <span class="pub-badge domestic">KCI</span></p>
+                            <p class="citations"><i class="fas fa-quote-right"></i> Citations: 8</p>
+                        </div>
+                        <div class="publication-item">
+                            <h3>딥러닝 기반 실시간 어선 선원 위험 감지 시스템</h3>
+                            <p class="authors">박상현, 임태호</p>
+                            <p class="venue">한국정보통신학회논문지 26(7), 2022 <span class="pub-badge domestic">KCI</span></p>
+                        </div>
+                        <div class="publication-item">
+                            <h3>IoT 기반 스마트 해양 모니터링 시스템</h3>
+                            <p class="authors">이승호, 임태호</p>
+                            <p class="venue">한국정보통신학회논문지 26(4), 2022 <span class="pub-badge domestic">KCI</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2021 -->
+                <div class="publication-year">
+                    <h2>2021</h2>
+                    <div class="publication-list">
+                        <div class="publication-item">
+                            <h3>수중 통신 시스템의 타이밍 동기화를 위한 HFM 설계</h3>
+                            <p class="authors">김민수, 임태호, 조용호, 김경원, 고학림</p>
+                            <p class="venue">한국정보통신학회논문지 25(11), 2021 <span class="pub-badge domestic">KCI</span></p>
+                        </div>
+                        <div class="publication-item">
+                            <h3>해양 데이터 전송을 위한 저전력 통신 프로토콜</h3>
+                            <p class="authors">박상현, 임태호</p>
+                            <p class="venue">한국정보통신학회논문지 25(8), 2021 <span class="pub-badge domestic">KCI</span></p>
+                        </div>
+                        <div class="publication-item">
+                            <h3>딥러닝을 활용한 해상 선박 검출 시스템</h3>
+                            <p class="authors">전현석, 임태호</p>
+                            <p class="venue">한국정보통신학회논문지 25(5), 2021 <span class="pub-badge domestic">KCI</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2020 -->
+                <div class="publication-year">
+                    <h2>2020</h2>
+                    <div class="publication-list">
+                        <div class="publication-item">
+                            <h3>해상 객체 검출 시스템의 고속 처리를 위한 영상 전처리 알고리즘 설계 및 딥러닝 기반 통합 시스템</h3>
+                            <p class="authors">송현우, 이현우, 이승호, 전현석, 임태호</p>
+                            <p class="venue">인터넷정보학회논문지 21(4), 117-126, 2020 <span class="pub-badge domestic">KCI</span></p>
+                            <p class="citations"><i class="fas fa-quote-right"></i> Citations: 5</p>
+                        </div>
+                        <div class="publication-item">
+                            <h3>수중 환경에서의 OFDM 및 CDMA 통신 방식 성능 분석</h3>
+                            <p class="authors">김경윤, 김민수, 고학림, 임태호</p>
+                            <p class="venue">한국음향학회지 39(1), 30-38, 2020 <span class="pub-badge domestic">KCI</span></p>
+                            <p class="citations"><i class="fas fa-quote-right"></i> Citations: 2</p>
+                        </div>
+                        <div class="publication-item">
+                            <h3>저조도 객체검출을 위한 데이터 증강기법 성능 분석</h3>
+                            <p class="authors">전현석, 박상현, 임태호</p>
+                            <p class="venue">한국정보통신학회논문지 24(9), 1123-1130, 2020 <span class="pub-badge domestic">KCI</span></p>
+                            <p class="citations"><i class="fas fa-quote-right"></i> Citations: 6</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2019 -->
+                <div class="publication-year">
+                    <h2>2019</h2>
+                    <div class="publication-list">
+                        <div class="publication-item">
+                            <h3>수중 음향 채널에서의 OFDM 및 CDMA 통신 방식 성능 분석</h3>
+                            <p class="authors">김경윤, 김민수, 고학림, 임태호</p>
+                            <p class="venue">한국음향학회지 38(1), 30-38, 2019 <span class="pub-badge domestic">KCI</span></p>
+                            <p class="citations"><i class="fas fa-quote-right"></i> Citations: 2</p>
+                        </div>
+                        <div class="publication-item">
+                            <h3>해양 IoT를 위한 저전력 센서 네트워크 설계</h3>
+                            <p class="authors">박상현, 임태호</p>
+                            <p class="venue">한국정보통신학회논문지 23(9), 2019 <span class="pub-badge domestic">KCI</span></p>
+                        </div>
+                        <div class="publication-item">
+                            <h3>수중 음향통신 모뎀에서의 BER 성능 분석</h3>
+                            <p class="authors">조성민, 김민수, 임태호, 조용수, 고학림</p>
+                            <p class="venue">한국정보통신학회논문지 23(10), 1243-1249, 2019 <span class="pub-badge domestic">KCI</span></p>
+                            <p class="citations"><i class="fas fa-quote-right"></i> Citations: 3</p>
+                        </div>
+                        <div class="publication-item">
+                            <h3>딥러닝을 이용한 어종 인식률 향상에 관한 연구</h3>
+                            <p class="authors">이승호, 박주영, 임태호</p>
+                            <p class="venue">한국정보통신학회논문지 23(11), 1388-1393, 2019 <span class="pub-badge domestic">KCI</span></p>
+                            <p class="citations"><i class="fas fa-quote-right"></i> Citations: 20</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2018 -->
+                <div class="publication-year">
+                    <h2>2018</h2>
+                    <div class="publication-list">
+                        <div class="publication-item">
+                            <h3>수중 무선 센서 네트워크의 라우팅 프로토콜 연구</h3>
+                            <p class="authors">김현우, 임태호</p>
+                            <p class="venue">한국정보통신학회논문지, 2018 <span class="pub-badge domestic">KCI</span></p>
+                        </div>
+                        <div class="publication-item">
+                            <h3>수중 음향 모뎀에서의 다중 경로 극복을 위한 기법 연구</h3>
+                            <p class="authors">조성민, 김민수, 고학림, 임태호</p>
+                            <p class="venue">한국정보통신학회논문지 22(12), 1603-1609, 2018 <span class="pub-badge domestic">KCI</span></p>
+                            <p class="citations"><i class="fas fa-quote-right"></i> Citations: 2</p>
+                        </div>
+                        <div class="publication-item">
+                            <h3>수중 음향 채널에서의 타이밍 동기 기법 성능 분석</h3>
+                            <p class="authors">김민수, 임태호, 조용호, 고학림, 김경원</p>
+                            <p class="venue">한국음향학회지 37(5), 345-352, 2018 <span class="pub-badge domestic">KCI</span></p>
+                            <p class="citations"><i class="fas fa-quote-right"></i> Citations: 7</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2017 -->
+                <div class="publication-year">
+                    <h2>2017</h2>
+                    <div class="publication-list">
+                        <div class="publication-item">
+                            <h3>저전력 웨이크업 리시버를 위한 동기 및 통신 프로토콜 설계</h3>
+                            <p class="authors">조성민, 변정욱, 임태호</p>
+                            <p class="venue">한국정보통신학회논문지 21(12), 2327-2335, 2017 <span class="pub-badge domestic">KCI</span></p>
+                            <p class="citations"><i class="fas fa-quote-right"></i> Citations: 2</p>
+                        </div>
+                        <div class="publication-item">
+                            <h3>수중 음향통신에서의 OFDM 및 CDMA 통신 방식 성능 분석</h3>
+                            <p class="authors">김민수, 고학림, 임태호</p>
+                            <p class="venue">한국정보통신학회논문지 21(7), 1333-1340, 2017 <span class="pub-badge domestic">KCI</span></p>
+                            <p class="citations"><i class="fas fa-quote-right"></i> Citations: 3</p>
+                        </div>
+                        <div class="publication-item">
+                            <h3>해양 데이터 수집을 위한 무선 통신 시스템</h3>
+                            <p class="authors">임태호 외</p>
+                            <p class="venue">한국해양공학회지, 2017 <span class="pub-badge domestic">KCI</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2016 -->
+                <div class="publication-year">
+                    <h2>2016</h2>
+                    <div class="publication-list">
+                        <div class="publication-item">
+                            <h3>Massive MIMO 시스템에서 Neumann Expansion 근사를 적용한 신호 검출 알고리즘 성능 분석</h3>
+                            <p class="authors">박필, 조성민, 조용수, 임태호</p>
+                            <p class="venue">한국통신학회논문지 41(12), 1864-1871, 2016 <span class="pub-badge domestic">KCI</span></p>
+                            <p class="citations"><i class="fas fa-quote-right"></i> Citations: 3</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2015 -->
+                <div class="publication-year">
+                    <h2>2015</h2>
+                    <div class="publication-list">
+                        <div class="publication-item">
+                            <h3>간단한 스케터 라디오의 실시간 하드웨어 구현</h3>
+                            <p class="authors">김동필, 조성민, 오우진, 임태호</p>
+                            <p class="venue">한국통신학회 학술대회논문집, 1070-1071, 2015</p>
+                        </div>
+                        <div class="publication-item">
+                            <h3>레벨 트리거 회로를 적용한 저전력 웨이크업 리시버</h3>
+                            <p class="authors">조성민, 오우진, 김동필, 조성민, 임태호</p>
+                            <p class="venue">한국통신학회 학술대회논문집, 1068-1069, 2015</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2013 -->
+                <div class="publication-year">
+                    <h2>2013</h2>
+                    <div class="publication-list">
+                        <div class="publication-item">
+                            <h3>저전력 센서 노드를 위한 실용적인 장기 Neighbor Discovery 설계</h3>
+                            <p class="authors">변정욱, 조성민, 임태호</p>
+                            <p class="venue">한국통신학회 학술대회논문집, 476-477, 2013</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2008 -->
+                <div class="publication-year">
+                    <h2>2008</h2>
+                    <div class="publication-list">
+                        <div class="publication-item">
+                            <h3>MIMO 시스템을 위한 저복잡도 신호 검출 기법</h3>
+                            <p class="authors">임태호, 김종호, 조용수</p>
+                            <p class="venue">한국통신학회논문지, 2008</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem; padding: 2rem; background: var(--card-bg); border-radius: var(--radius-xl);">
+                <p style="color: var(--text-secondary); margin-bottom: 1rem;">전체 논문 목록 보기</p>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="https://scholar.google.com/citations?user=bYf-g4wAAAAJ&hl=ko" target="_blank" class="nav-cta" style="display: inline-block;">
+                        <i class="fas fa-external-link-alt"></i> Google Scholar
+                    </a>
+                    <a href="https://www.kci.go.kr/kciportal/po/search/poSereArtiList.kci?sereId=001108" target="_blank" class="nav-cta" style="display: inline-block; background: var(--success-color);">
+                        <i class="fas fa-external-link-alt"></i> KCI (국내논문)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <div class="footer-logo">
+                        <img src="../images/hoseo-logo.png" alt="Hoseo University" class="logo-img">
+                        <span>WCAI Lab</span>
+                    </div>
+                    <p>Wireless Communication & AI Laboratory</p>
+                    <p>호서대학교 무선통신 및 인공지능 연구실</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="members.html">Members</a></li>
+                        <li><a href="publications.html">Publications</a></li>
+                        <li><a href="patents.html">Patents</a></li>
+                        <li><a href="research.html">Research</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="news.html">News</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <p><strong>Address:</strong><br>
+                    호서대학교 정보통신공학부<br>
+                    충청남도 아산시 배방읍 호서로 79번길 20</p>
+                    <p><strong>Email:</strong> taehoim@hoseo.edu</p>
+                    <p><strong>Phone:</strong> 041-540-9642</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 WCAI Lab, Hoseo University. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function showTab(tabId) {
+            // Hide all tab contents
+            document.querySelectorAll('.pub-tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Remove active class from all tabs
+            document.querySelectorAll('.pub-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected tab content
+            document.getElementById(tabId).classList.add('active');
+
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News | WCAI Lab - Wireless Communication & AI Laboratory</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .news-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .news-item {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .news-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+        .news-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        .news-item h3 {
+            font-size: 1.125rem;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+        .news-item p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+        .news-year {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin: 3rem 0 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary-color);
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">
+                <img src="../images/hoseo-logo.png" alt="Hoseo University" class="logo-img">
+                <span class="logo-text">WCAI Lab</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link">Home</a></li>
+                <li><a href="members.html" class="nav-link">Members</a></li>
+                <li><a href="publications.html" class="nav-link">Publications</a></li>
+                <li><a href="patents.html" class="nav-link">Patents</a></li>
+                <li><a href="research.html" class="nav-link">Research</a></li>
+                <li><a href="projects.html" class="nav-link">Projects</a></li>
+                <li><a href="news.html" class="nav-link active">News</a></li>
+            </ul>
+            <a href="contact.html" class="nav-cta">Contact Us</a>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>News</h1>
+            <p>WCAI 연구실 소식</p>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section class="research-section">
+        <div class="container">
+            <h2 class="news-year">2024</h2>
+            <div class="news-list">
+                <div class="news-item">
+                    <div class="news-item-header">
+                        <span class="news-category">Research</span>
+                        <span class="news-date">2024.12</span>
+                    </div>
+                    <h3>수중 음향 통신 연구 성과 국제 학술대회 발표</h3>
+                    <p>
+                        해양수산부 지원 과제를 통한 수중 통신 기술 연구 성과를 IEEE 국제 학술대회에서 발표하였습니다.
+                        OFDM 기반 수중 통신 시스템의 채널 추정 기법에 관한 연구가 큰 관심을 받았습니다.
+                    </p>
+                </div>
+
+                <div class="news-item">
+                    <div class="news-item-header">
+                        <span class="news-category">Publication</span>
+                        <span class="news-date">2024.10</span>
+                    </div>
+                    <h3>딥러닝 기반 어선 안전 시스템 논문 게재</h3>
+                    <p>
+                        "어선 안전을 위한 딥러닝 기반 영상 분석 및 알람 시스템" 논문이 한국정보통신학회논문지에 게재되었습니다.
+                        정다은, 정태건 연구원과 임태호 교수가 공동 저자로 참여하였습니다.
+                    </p>
+                </div>
+
+                <div class="news-item">
+                    <div class="news-item-header">
+                        <span class="news-category">Project</span>
+                        <span class="news-date">2024.09</span>
+                    </div>
+                    <h3>수중 음향 통신 네트워크 고도화 프로젝트 착수</h3>
+                    <p>
+                        한국전자기술연구원과 함께 OFDM 및 MIMO 기술을 적용한 차세대 수중 음향 통신 시스템 개발
+                        프로젝트를 시작하였습니다.
+                    </p>
+                </div>
+
+                <div class="news-item">
+                    <div class="news-item-header">
+                        <span class="news-category">Award</span>
+                        <span class="news-date">2024.06</span>
+                    </div>
+                    <h3>한국통신학회 우수논문상 수상</h3>
+                    <p>
+                        수중 센서 네트워크 관련 연구로 한국통신학회 하계학술대회에서 우수논문상을 수상하였습니다.
+                    </p>
+                </div>
+            </div>
+
+            <h2 class="news-year">2023</h2>
+            <div class="news-list">
+                <div class="news-item">
+                    <div class="news-item-header">
+                        <span class="news-category">Project</span>
+                        <span class="news-date">2023.12</span>
+                    </div>
+                    <h3>AI 기반 어종 자동 인식 시스템 프로젝트 완료</h3>
+                    <p>
+                        해양수산부 지원으로 2년간 진행된 AI 기반 어종 자동 인식 시스템 개발 프로젝트가 성공적으로 완료되었습니다.
+                        개발된 시스템은 수산업 현장에 적용될 예정입니다.
+                    </p>
+                </div>
+
+                <div class="news-item">
+                    <div class="news-item-header">
+                        <span class="news-category">Event</span>
+                        <span class="news-date">2023.08</span>
+                    </div>
+                    <h3>스마트 해양 환경 모니터링 시스템 개발 착수</h3>
+                    <p>
+                        해양수산부 지원으로 스마트 해양 환경 모니터링 시스템 개발 프로젝트를 시작하였습니다.
+                        수중 센서 네트워크와 AI 기술을 융합하여 해양 환경을 실시간으로 모니터링하는 시스템을 개발합니다.
+                    </p>
+                </div>
+
+                <div class="news-item">
+                    <div class="news-item-header">
+                        <span class="news-category">Publication</span>
+                        <span class="news-date">2023.05</span>
+                    </div>
+                    <h3>해양 IoT 센서 관련 국제 저널 논문 게재</h3>
+                    <p>
+                        "Low-power Communication Protocol for Maritime IoT Sensors" 논문이
+                        Journal of Marine Science and Technology에 게재되었습니다.
+                    </p>
+                </div>
+            </div>
+
+            <h2 class="news-year">2022</h2>
+            <div class="news-list">
+                <div class="news-item">
+                    <div class="news-item-header">
+                        <span class="news-category">Project</span>
+                        <span class="news-date">2022.12</span>
+                    </div>
+                    <h3>해양 IoT 센서 플랫폼 구축 프로젝트 완료</h3>
+                    <p>
+                        과학기술정보통신부 지원으로 진행된 해양 IoT 센서 플랫폼 구축 프로젝트가 성공적으로 완료되었습니다.
+                    </p>
+                </div>
+
+                <div class="news-item">
+                    <div class="news-item-header">
+                        <span class="news-category">Award</span>
+                        <span class="news-date">2022.09</span>
+                    </div>
+                    <h3>한국정보통신학회 학술대회 최우수논문상</h3>
+                    <p>
+                        CNN 기반 해상 객체 검출 알고리즘 연구로 한국정보통신학회 추계학술대회에서 최우수논문상을 수상하였습니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <div class="footer-logo">
+                        <img src="../images/hoseo-logo.png" alt="Hoseo University" class="logo-img">
+                        <span>WCAI Lab</span>
+                    </div>
+                    <p>Wireless Communication & AI Laboratory</p>
+                    <p>호서대학교 무선통신 및 인공지능 연구실</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="members.html">Members</a></li>
+                        <li><a href="publications.html">Publications</a></li>
+                        <li><a href="patents.html">Patents</a></li>
+                        <li><a href="research.html">Research</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="news.html">News</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <p><strong>Address:</strong><br>
+                    호서대학교 정보통신공학부<br>
+                    충청남도 아산시 배방읍 호서로 79번길 20</p>
+                    <p><strong>Email:</strong> taehoim@hoseo.edu</p>
+                    <p><strong>Phone:</strong> 041-540-9642</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 WCAI Lab, Hoseo University. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

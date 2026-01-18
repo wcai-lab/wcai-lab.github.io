@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | WCAI Lab - Wireless Communication & AI Laboratory</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .project-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-md);
+            border-left: 4px solid var(--primary-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+        .project-card.ongoing {
+            border-left-color: var(--success-color);
+        }
+        .project-card.completed {
+            border-left-color: var(--text-light);
+        }
+        .project-status {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .project-status.ongoing {
+            background: #dcfce7;
+            color: #166534;
+        }
+        .project-status.completed {
+            background: #f1f5f9;
+            color: #64748b;
+        }
+        .project-card h3 {
+            font-size: 1.1rem;
+            color: var(--secondary-color);
+            margin-bottom: 0.75rem;
+            line-height: 1.5;
+        }
+        .project-meta {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .project-meta span {
+            display: flex;
+            align-items: center;
+        }
+        .project-meta i {
+            color: var(--primary-color);
+            margin-right: 0.5rem;
+            width: 16px;
+        }
+        .project-category {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            background: var(--primary-color);
+            color: white;
+            font-size: 0.7rem;
+            border-radius: 4px;
+            margin-left: 0.5rem;
+        }
+        .project-category.government {
+            background: #3b82f6;
+        }
+        .project-category.industry {
+            background: #8b5cf6;
+        }
+        .project-category.academic {
+            background: #06b6d4;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        .stat-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        .category-filter {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background: transparent;
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: all 0.3s ease;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            border-color: var(--primary-color);
+            background: var(--primary-color);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">
+                <img src="../images/hoseo-logo.png" alt="Hoseo University" class="logo-img">
+                <span class="logo-text">WCAI Lab</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link">Home</a></li>
+                <li><a href="members.html" class="nav-link">Members</a></li>
+                <li><a href="publications.html" class="nav-link">Publications</a></li>
+                <li><a href="patents.html" class="nav-link">Patents</a></li>
+                <li><a href="research.html" class="nav-link">Research</a></li>
+                <li><a href="projects.html" class="nav-link active">Projects</a></li>
+                <li><a href="news.html" class="nav-link">News</a></li>
+            </ul>
+            <a href="contact.html" class="nav-cta">Contact Us</a>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Projects</h1>
+            <p>WCAI 연구실의 연구 프로젝트</p>
+        </div>
+    </section>
+
+    <!-- Statistics -->
+    <section style="padding: 2rem 0; background: var(--bg-light);">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">총 수행 과제</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">20+</div>
+                    <div class="stat-label">진행 중</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">30+</div>
+                    <div class="stat-label">완료</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">협약 기관</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="research-section">
+        <div class="container">
+
+            <!-- ==================== 진행 중인 프로젝트 ==================== -->
+            <h2 class="section-title"><i class="fas fa-spinner fa-spin" style="margin-right: 0.5rem; color: var(--success-color);"></i>진행 중인 프로젝트</h2>
+
+            <!-- ICT기반 수산자원관리연구센터 (2019-2025) -->
+            <div class="project-card ongoing">
+                <span class="project-status ongoing">진행중</span>
+                <span class="project-category government">연구사업과제</span>
+                <h3>ICT기반 수산자원관리연구센터</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2019.01 - 2025.12</span>
+                    <span><i class="fas fa-building"></i> 해양수산과학기술진흥원</span>
+                    <span><i class="fas fa-university"></i> 전남대학교 산학협력단 / 해양수산부</span>
+                </div>
+            </div>
+
+            <!-- 스마트항로표지 현장시설 고도화 (2021-2025) -->
+            <div class="project-card ongoing">
+                <span class="project-status ongoing">진행중</span>
+                <span class="project-category government">연구사업과제</span>
+                <h3>스마트항로표지 현장시설 고도화</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2021.04 - 2025.12</span>
+                    <span><i class="fas fa-building"></i> 해양수산과학기술진흥원</span>
+                    <span><i class="fas fa-university"></i> 해양수산부</span>
+                </div>
+            </div>
+
+            <!-- 어류양식장용 생산성 안정과 자동화 장비 위험요소 관리 (2020-2025) -->
+            <div class="project-card ongoing">
+                <span class="project-status ongoing">진행중</span>
+                <span class="project-category government">연구사업과제</span>
+                <h3>어류양식장용 생산성 안정과 자동화 장비 위험요소 관리를 위한 생물,장비,예지보전 기술 및 교구,교재 개발</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2020.04 - 2025.12</span>
+                    <span><i class="fas fa-building"></i> 해양수산과학기술진흥원</span>
+                    <span><i class="fas fa-university"></i> 해양수산부</span>
+                </div>
+            </div>
+
+            <!-- AI 기반 스마트 어업관리 시스템 개발 (2021-2024) -->
+            <div class="project-card ongoing">
+                <span class="project-status ongoing">진행중</span>
+                <span class="project-category government">연구사업과제</span>
+                <h3>AI 기반 스마트 어업관리 시스템 개발</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2021.04 - 2024.12</span>
+                    <span><i class="fas fa-building"></i> 해양수산과학기술진흥원</span>
+                    <span><i class="fas fa-university"></i> 해양수산부</span>
+                </div>
+            </div>
+
+            <!-- AI기반의 수입수산물 유통이력 관리 방안에 관한 연구 -->
+            <div class="project-card ongoing">
+                <span class="project-status ongoing">진행중</span>
+                <span class="project-category government">연구사업과제</span>
+                <h3>AI기반의 수입수산물 유통이력 관리 방안에 관한 연구 용역</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2023.01 - 2024.12</span>
+                    <span><i class="fas fa-building"></i> 국립수산물품질관리원</span>
+                </div>
+            </div>
+
+            <!-- 수중음향 이동 네트워크 기술 -->
+            <div class="project-card ongoing">
+                <span class="project-status ongoing">진행중</span>
+                <span class="project-category government">연구사업과제</span>
+                <h3>수중음향 이동 네트워크 기술</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2024.04 - 2028.03</span>
+                    <span><i class="fas fa-building"></i> 엘아이지넥스원(주) 판...</span>
+                    <span><i class="fas fa-university"></i> LIG넥스원(주)</span>
+                </div>
+            </div>
+
+            <!-- 수중음향통신을 위한 기계학습 기반 링크적응형 송수신 기법 연구 (2019-2029) -->
+            <div class="project-card ongoing">
+                <span class="project-status ongoing">진행중</span>
+                <span class="project-category academic">연구사업과제</span>
+                <h3>수중음향통신을 위한 기계학습 기반 링크적응형 송수신 기법 연구</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2019.03 - 2029.08</span>
+                    <span><i class="fas fa-building"></i> 한국연구재단</span>
+                </div>
+            </div>
+
+            <!-- 순환여과식 스마트양식장 시설·장비 예지보전을 위한 인공지능 알고리즘 개발 -->
+            <div class="project-card ongoing">
+                <span class="project-status ongoing">진행중</span>
+                <span class="project-category government">연구사업과제</span>
+                <h3>순환여과식 스마트양식장 시설·장비 예지보전을 위한 인공지능 알고리즘 개발</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2023.09 - 2025.11</span>
+                    <span><i class="fas fa-building"></i> 호서대학교</span>
+                </div>
+            </div>
+
+            <!-- 유수식 스마트양식 시스템 개발 -->
+            <div class="project-card ongoing">
+                <span class="project-status ongoing">진행중</span>
+                <span class="project-category industry">연구사업과제</span>
+                <h3>유수식 스마트양식 시스템 개발</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2023.10 - 2025.11</span>
+                    <span><i class="fas fa-building"></i> 명선해양산업(주)</span>
+                </div>
+            </div>
+
+            <!-- 유수식 양식장 넙치 수산 질병 예측 및 판독 프레임워크 -->
+            <div class="project-card ongoing">
+                <span class="project-status ongoing">진행중</span>
+                <span class="project-category government">연구사업과제</span>
+                <h3>유수식 양식장 넙치 수산 질병 예측 및 판독 프레임워크</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2023.07 - 2024.12</span>
+                    <span><i class="fas fa-building"></i> 한국전자기술연구원</span>
+                </div>
+            </div>
+
+            <!-- 유수식 양식장 넙치 질병 판독 통합 고도화 프레임워크 -->
+            <div class="project-card ongoing">
+                <span class="project-status ongoing">진행중</span>
+                <span class="project-category government">연구사업과제</span>
+                <h3>유수식 양식장 넙치 질병 판독 통합 고도화 프레임워크</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2024.07 - 2024.12</span>
+                    <span><i class="fas fa-building"></i> 한국전자기술연구원</span>
+                </div>
+            </div>
+
+            <!-- 유수식 양식장 실시간 질병 판독 및 서버 운영 시스템 -->
+            <div class="project-card ongoing">
+                <span class="project-status ongoing">진행중</span>
+                <span class="project-category government">연구사업과제</span>
+                <h3>유수식 양식장 실시간 질병 판독 및 서버 운영 시스템</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2025.07 - 2025.11</span>
+                    <span><i class="fas fa-building"></i> 한국전자기술연구원</span>
+                </div>
+            </div>
+
+            <!-- 어선 설계 플랫폼 안정성 상관도 분석 및 AI 연계 기술 조사 -->
+            <div class="project-card ongoing">
+                <span class="project-status ongoing">진행중</span>
+                <span class="project-category government">연구사업과제</span>
+                <h3>어선 설계 플랫폼 안정성 상관도 분석 및 AI 연계 기술 조사</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2025.08 - 2025.11</span>
+                    <span><i class="fas fa-building"></i> 한국전자기술연구원</span>
+                </div>
+            </div>
+
+            <!-- 배터리-슈퍼커패시터 하이브리드 에너지 저장 시스템(HESS)을 위한 AI 기반 에너지 관리 기술 개발 -->
+            <div class="project-card ongoing">
+                <span class="project-status ongoing">진행중</span>
+                <span class="project-category academic">국내과제</span>
+                <h3>배터리-슈퍼커패시터 하이브리드 에너지 저장 시스템(HESS)을 위한 AI 기반 에너지 관리 기술 개발</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2025.09 - 2026.08</span>
+                    <span><i class="fas fa-building"></i> 호서대학교</span>
+                </div>
+            </div>
+
+            <!-- 마약 및 폭발물 검출 알고리즘 고도화 SW 모듈 -->
+            <div class="project-card ongoing">
+                <span class="project-status ongoing">진행중</span>
+                <span class="project-category government">연구사업과제</span>
+                <h3>마약 및 폭발물 검출 알고리즘 고도화 SW 모듈</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2024.07 - 2024.11</span>
+                    <span><i class="fas fa-building"></i> 한국전자기술연구원</span>
+                </div>
+            </div>
+
+            <!-- 스마트양식 빅데이터센터 구축 정보화전략계획(ISP) 수립 용역 -->
+            <div class="project-card ongoing">
+                <span class="project-status ongoing">진행중</span>
+                <span class="project-category government">연구사업과제</span>
+                <h3>스마트양식 빅데이터센터 구축 정보화전략계획(ISP) 수립 용역</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2024.11 - 2025.07</span>
+                    <span><i class="fas fa-building"></i> 부산광역시</span>
+                </div>
+            </div>
+
+            <!-- 지중해담치 양식의 자동화 시스템 및 우량 생산기술 개발 (2022-2024) -->
+            <div class="project-card ongoing">
+                <span class="project-status ongoing">진행중</span>
+                <span class="project-category government">연구사업과제</span>
+                <h3>지중해담치 양식의 자동화 시스템 및 우량 생산기술 개발</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2022.04 - 2024.12</span>
+                    <span><i class="fas fa-building"></i> 해양수산과학기술진흥원</span>
+                    <span><i class="fas fa-university"></i> 해양수산부</span>
+                </div>
+            </div>
+
+            <!-- ==================== 완료된 프로젝트 ==================== -->
+            <h2 class="section-title" style="margin-top: 4rem;"><i class="fas fa-check-circle" style="margin-right: 0.5rem; color: var(--text-light);"></i>완료된 프로젝트</h2>
+
+            <!-- 수중음향통신을 위한 기계학습 기반 링크적응형 송수신 기법 연구 (2017-2018) -->
+            <div class="project-card completed">
+                <span class="project-status completed">완료</span>
+                <span class="project-category academic">연구사업과제</span>
+                <h3>(1차년도) 수중음향통신을 위한 기계학습 기반 링크적응형 송수신 기법 연구</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2017.09 - 2018.02</span>
+                    <span><i class="fas fa-building"></i> 한국연구재단</span>
+                </div>
+            </div>
+
+            <!-- (2차년도) 수중음향통신을 위한 기계학습 기반 링크적응형 송수신 기법 연구 -->
+            <div class="project-card completed">
+                <span class="project-status completed">완료</span>
+                <span class="project-category academic">연구사업과제</span>
+                <h3>(2차년도) 수중음향통신을 위한 기계학습 기반 링크적응형 송수신 기법 연구</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2018.03 - 2019.02</span>
+                    <span><i class="fas fa-building"></i> 한국연구재단</span>
+                </div>
+            </div>
+
+            <!-- 5G 이동통신 시스템을 위한 인도어/아웃도어 안테나 기술 및 인도어 환경의 채널 환경 분석 -->
+            <div class="project-card completed">
+                <span class="project-status completed">완료</span>
+                <span class="project-category government">연구사업과제</span>
+                <h3>5G 이동통신 시스템을 위한 인도어/아웃도어 안테나 기술 및 인도어 환경의 채널 환경 분석</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2015.05 - 2017.11</span>
+                    <span><i class="fas fa-building"></i> 한국전자통신연구원</span>
+                </div>
+            </div>
+
+            <!-- 5G 이동통신 시스템을 위한 인도어 DAS의 채널 시뮬레이터 제작 -->
+            <div class="project-card completed">
+                <span class="project-status completed">완료</span>
+                <span class="project-category government">연구사업과제</span>
+                <h3>5G 이동통신 시스템을 위한 인도어 DAS의 채널 시뮬레이터 제작</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2018.05 - 2018.11</span>
+                    <span><i class="fas fa-building"></i> 한국전자통신연구원</span>
+                </div>
+            </div>
+
+            <!-- mmWave기반 5G 이동통신시스템을 위한 Indoor DAS 및 프론트홀 기술 현황 및 주요 기술 이슈 조사/분석 -->
+            <div class="project-card completed">
+                <span class="project-status completed">완료</span>
+                <span class="project-category government">연구사업과제</span>
+                <h3>mmWave기반 5G 이동통신시스템을 위한 Indoor DAS 및 프론트홀 기술 현황 및 주요 기술 이슈 조사/분석</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2016.10 - 2016.11</span>
+                    <span><i class="fas fa-building"></i> 한국전자통신연구원</span>
+                </div>
+            </div>
+
+            <!-- NB-IoT 복조부 설계에 기반한 RTL을 이용한 하드웨어 보완 제작 -->
+            <div class="project-card completed">
+                <span class="project-status completed">완료</span>
+                <span class="project-category government">연구사업과제</span>
+                <h3>NB-IoT 복조부 설계에 기반한 RTL을 이용한 하드웨어 보완 제작</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2017.08 - 2017.12</span>
+                    <span><i class="fas fa-building"></i> 한국전자기술연구원</span>
+                </div>
+            </div>
+
+            <!-- THE TECHNIQUE OF MODEM의 2종 -->
+            <div class="project-card completed">
+                <span class="project-status completed">완료</span>
+                <span class="project-category industry">연구사업과제</span>
+                <h3>THE TECHNIQUE OF MODEM의 2종</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2023.03 - 2026.03</span>
+                    <span><i class="fas fa-building"></i> LIG넥스원(주)</span>
+                </div>
+            </div>
+
+            <!-- 갯벌어장 불법조업 감시 시스템 및 넙치부화 자원량 산정을 위한 영상처리 및 인공지능 기술 개발 -->
+            <div class="project-card completed">
+                <span class="project-status completed">완료</span>
+                <span class="project-category government">연구사업과제</span>
+                <h3>갯벌어장 불법조업 감시 시스템 및 넙치부화 자원량 산정을 위한 영상처리 및 인공지능 기술 개발</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2022.06 - 2022.11</span>
+                    <span><i class="fas fa-building"></i> 주식회사 해양기술정책...</span>
+                </div>
+            </div>
+
+            <!-- 고속 시변 수중 융합 채널에서의 성능 향상을 위한 알고리즘 연구 -->
+            <div class="project-card completed">
+                <span class="project-status completed">완료</span>
+                <span class="project-category academic">교내과제</span>
+                <h3>고속 시변 수중 융합 채널에서의 성능 향상을 위한 알고리즘 연구</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2016.03 - 2019.02</span>
+                    <span><i class="fas fa-building"></i> 호서대학교</span>
+                </div>
+            </div>
+
+            <!-- 드론 영상 기반 넙치 자원관리 및 불법조업관리 알고리즘 개발 -->
+            <div class="project-card completed">
+                <span class="project-status completed">완료</span>
+                <span class="project-category government">연구사업과제</span>
+                <h3>드론 영상 기반 넙치 자원관리 및 불법조업관리 알고리즘 개발</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2021.12 - 2021.12</span>
+                    <span><i class="fas fa-building"></i> 주식회사 해양기술정책연구소</span>
+                </div>
+            </div>
+
+            <!-- 딥러닝 기반 수중채널 특성 분석을 통한 Software-Defined 수중통신 모뎀 개발 -->
+            <div class="project-card completed">
+                <span class="project-status completed">완료</span>
+                <span class="project-category academic">연구사업과제</span>
+                <h3>딥러닝 기반 수중채널 특성 분석을 통한 Software-Defined 수중통신 모뎀 개발</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2021.03 - 2022.02</span>
+                    <span><i class="fas fa-building"></i> 호서대학교</span>
+                </div>
+            </div>
+
+            <!-- 마약 검출 및 미세 반응 물질 검출을 위한 알고리즘 -->
+            <div class="project-card completed">
+                <span class="project-status completed">완료</span>
+                <span class="project-category government">연구사업과제</span>
+                <h3>마약 검출 및 미세 반응 물질 검출을 위한 알고리즘</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2023.07 - 2023.11</span>
+                    <span><i class="fas fa-building"></i> 한국전자기술연구원</span>
+                </div>
+            </div>
+
+            <!-- 새우 양식시설 대상 음파솔루션 운영 및 데이터 수집 -->
+            <div class="project-card completed">
+                <span class="project-status completed">완료</span>
+                <span class="project-category industry">연구사업과제</span>
+                <h3>새우 양식시설 대상 음파솔루션 운영 및 데이터 수집</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2023.11 - 2024.02</span>
+                    <span><i class="fas fa-building"></i> 주식회사 타이드폼</span>
+                </div>
+            </div>
+
+            <!-- 센싱데이터 지형형 알고리즘 용역 -->
+            <div class="project-card completed">
+                <span class="project-status completed">완료</span>
+                <span class="project-category government">연구사업과제</span>
+                <h3>센싱데이터 지형형 알고리즘 용역</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2020.07 - 2020.11</span>
+                    <span><i class="fas fa-building"></i> 전자부품연구원</span>
+                </div>
+            </div>
+
+            <!-- 소프트센싱 기반 수질 예측을 위한 데이터셋 관리 툴 제작 -->
+            <div class="project-card completed">
+                <span class="project-status completed">완료</span>
+                <span class="project-category government">연구사업과제</span>
+                <h3>소프트센싱 기반 수질 예측을 위한 데이터셋 관리 툴 제작</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2021.08 - 2021.11</span>
+                    <span><i class="fas fa-building"></i> 한국전자통신연구원</span>
+                </div>
+            </div>
+
+            <!-- 수산분야 ICT 융복합 추진전략 수립 연구용역 -->
+            <div class="project-card completed">
+                <span class="project-status completed">완료</span>
+                <span class="project-category government">연구사업과제</span>
+                <h3>수산분야 ICT 융복합 추진전략 수립 연구용역</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2015.12 - 2016.11</span>
+                    <span><i class="fas fa-building"></i> 해양수산부</span>
+                </div>
+            </div>
+
+            <!-- 스마트 수산양식 연구센터 -->
+            <div class="project-card completed">
+                <span class="project-status completed">완료</span>
+                <span class="project-category government">연구사업과제</span>
+                <h3>스마트 수산양식 연구센터</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2018.05 - 2018.12</span>
+                    <span><i class="fas fa-building"></i> 부경대학교산학협력단</span>
+                </div>
+            </div>
+
+            <!-- 스마트 양식장 통합관리시스템 개발 기획연구 -->
+            <div class="project-card completed">
+                <span class="project-status completed">완료</span>
+                <span class="project-category government">연구사업과제</span>
+                <h3>스마트 양식장 통합관리시스템 개발 기획연구</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2015.10 - 2016.04</span>
+                    <span><i class="fas fa-building"></i> 한국해양수산개발원</span>
+                </div>
+            </div>
+
+            <!-- 어구 자동식별 부이를 이용한 어구 모니터링 시스템 및 관제센터 구축 기획연구 -->
+            <div class="project-card completed">
+                <span class="project-status completed">완료</span>
+                <span class="project-category government">연구사업과제</span>
+                <h3>어구 자동식별 부이를 이용한 어구 모니터링 시스템 및 관제센터 구축 기획연구</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2015.10 - 2016.03</span>
+                    <span><i class="fas fa-building"></i> 해양수산과학기술진흥원</span>
+                </div>
+            </div>
+
+            <!-- 위험화물 검출을 위한 지능형 알고리즘 개발 용역 -->
+            <div class="project-card completed">
+                <span class="project-status completed">완료</span>
+                <span class="project-category government">연구사업과제</span>
+                <h3>위험화물 검출을 위한 지능형 알고리즘 개발 용역</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2021.03 - 2021.11</span>
+                    <span><i class="fas fa-building"></i> 한국전자기술연구원</span>
+                </div>
+            </div>
+
+            <!-- 인공지능기반 선박안전운항 관리 시스템 -->
+            <div class="project-card completed">
+                <span class="project-status completed">완료</span>
+                <span class="project-category government">연구사업과제</span>
+                <h3>인공지능기반 선박안전운항 관리 시스템</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2020.08 - 2020.11</span>
+                    <span><i class="fas fa-building"></i> 한국산업기술진흥협회</span>
+                </div>
+            </div>
+
+            <!-- 인도어 환경에서 THz 채널 환경, 채널 용량 및 변조 방법 분석 -->
+            <div class="project-card completed">
+                <span class="project-status completed">완료</span>
+                <span class="project-category government">연구사업과제</span>
+                <h3>인도어 환경에서 THz 채널 환경, 채널 용량 및 변조 방법 분석</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2019.08 - 2019.11</span>
+                    <span><i class="fas fa-building"></i> 한국전자통신연구원</span>
+                </div>
+            </div>
+
+            <!-- 인천항 R&D 사업 추진전략 수립 용역 -->
+            <div class="project-card completed">
+                <span class="project-status completed">완료</span>
+                <span class="project-category government">연구사업과제</span>
+                <h3>인천항 R&D 사업 추진전략 수립 용역</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2021.11 - 2022.01</span>
+                    <span><i class="fas fa-building"></i> 인천항만공사</span>
+                </div>
+            </div>
+
+            <!-- 임베디드 기반 센싱데이터 지능형 분석 알고리즘 개발 -->
+            <div class="project-card completed">
+                <span class="project-status completed">완료</span>
+                <span class="project-category government">연구사업과제</span>
+                <h3>임베디드 기반 센싱데이터 지능형 분석 알고리즘 개발</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2022.05 - 2022.11</span>
+                    <span><i class="fas fa-building"></i> 한국전자기술연구원</span>
+                </div>
+            </div>
+
+            <!-- 전복 폐사 방지용 AI 산소발생장치 유효성 검증 연구 -->
+            <div class="project-card completed">
+                <span class="project-status completed">완료</span>
+                <span class="project-category industry">연구사업과제</span>
+                <h3>전복 폐사 방지용 AI 산소발생장치 유효성 검증 연구</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2023.07 - 2023.11</span>
+                    <span><i class="fas fa-building"></i> (주)리빈에이아이</span>
+                </div>
+            </div>
+
+            <!-- 절대시간 동기화를 위한 역방향 송수신 기술 연구 -->
+            <div class="project-card completed">
+                <span class="project-status completed">완료</span>
+                <span class="project-category government">연구사업과제</span>
+                <h3>절대시간 동기화를 위한 역방향 송수신 기술 연구</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2020.04 - 2020.11</span>
+                    <span><i class="fas fa-building"></i> 한국전자통신연구원</span>
+                </div>
+            </div>
+
+            <!-- 테스트용 컨테이너 검색정보 조사연구용역 -->
+            <div class="project-card completed">
+                <span class="project-status completed">완료</span>
+                <span class="project-category government">연구사업과제</span>
+                <h3>테스트용 컨테이너 검색정보 조사연구용역</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2022.11 - 2022.11</span>
+                    <span><i class="fas fa-building"></i> 인천항만공사</span>
+                </div>
+            </div>
+
+            <!-- 항만물류현황, 항만정보화시스템 R&D 조사연구용역 -->
+            <div class="project-card completed">
+                <span class="project-status completed">완료</span>
+                <span class="project-category government">연구사업과제</span>
+                <h3>항만물류현황, 항만정보화시스템 R&D 조사연구용역</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2022.10 - 2022.12</span>
+                    <span><i class="fas fa-building"></i> 인천항만공사</span>
+                </div>
+            </div>
+
+            <!-- 해상물류 통합 프로세스 발전전략 수립 조사연구용역 -->
+            <div class="project-card completed">
+                <span class="project-status completed">완료</span>
+                <span class="project-category government">연구사업과제</span>
+                <h3>해상물류 통합 프로세스 발전전략 수립 조사연구용역</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2023.07 - 2024.01</span>
+                    <span><i class="fas fa-building"></i> 인천항만공사</span>
+                </div>
+            </div>
+
+            <!-- 해양안전을 위한 영상 기반 해무 강도 예측 알고리즘 연구 -->
+            <div class="project-card completed">
+                <span class="project-status completed">완료</span>
+                <span class="project-category government">연구사업과제</span>
+                <h3>해양안전을 위한 영상 기반 해무 강도 예측 알고리즘 연구</h3>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar"></i> 2023.03 - 2023.11</span>
+                    <span><i class="fas fa-building"></i> 한국해양과학기술원 부...</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <div class="footer-logo">
+                        <img src="../images/hoseo-logo.png" alt="Hoseo University" class="logo-img">
+                        <span>WCAI Lab</span>
+                    </div>
+                    <p>Wireless Communication & AI Laboratory</p>
+                    <p>호서대학교 무선통신 및 인공지능 연구실</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="members.html">Members</a></li>
+                        <li><a href="publications.html">Publications</a></li>
+                        <li><a href="patents.html">Patents</a></li>
+                        <li><a href="research.html">Research</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="news.html">News</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <p><strong>Address:</strong><br>
+                    호서대학교 정보통신공학부<br>
+                    충청남도 아산시 배방읍 호서로 79번길 20</p>
+                    <p><strong>Email:</strong> taehoim@hoseo.edu</p>
+                    <p><strong>Phone:</strong> 041-540-9642</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 WCAI Lab, Hoseo University. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
